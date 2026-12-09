@@ -127,9 +127,18 @@
 .hero-subtitle {
     font-size: clamp(1.1rem, 1.8vw, 1.35rem);
     color: var(--text-secondary);
-    margin-bottom: 32px;
+    margin-bottom: 12px;
     font-family: var(--font-body);
     height: 28px;
+}
+
+.hero-caption {
+    font-size: clamp(0.92rem, 1.35vw, 1.02rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 28px;
+    font-family: var(--font-body);
 }
 
 /* JS Typewriter */

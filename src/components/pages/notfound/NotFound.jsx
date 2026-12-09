@@ -8,7 +8,7 @@ const NotFound = () => {
     return (
         <div className="notfound-container">
             <Helmet>
-                <title>404 - Page Not Found | Satyakiran</title>
+                <title>404 - Page Not Found | Satya Kiran</title>
                 <meta name="robots" content="noindex, nofollow" />
             </Helmet>
             <div className="notfound-content">

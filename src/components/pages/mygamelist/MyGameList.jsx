@@ -189,10 +189,10 @@ const MyGameList = () => {
   return (
     <div className="mgl-page">
       <Helmet>
-        <title>MyGameList | Satyakiran — Game Log &amp; Reviews</title>
+        <title>MyGameList | Satya Kiran — Game Log &amp; Reviews</title>
         <meta
           name="description"
-          content="Satyakiran's personal MyGameList tracking currently playing games, completed titles, ratings, reviews, and Steam ID."
+          content="Satya Kiran's personal MyGameList tracking currently playing games, completed titles, ratings, reviews, and Steam ID."
         />
         <link rel="canonical" href="https://satyakiran.vercel.app/mygamelist" />
       </Helmet>
@@ -205,7 +205,7 @@ const MyGameList = () => {
               <div className="mgl-steam-avatar-wrap">
                 <img
                   src="https://avatars.githubusercontent.com/u/87798342?v=4"
-                  alt="Satyakiran Steam Avatar"
+                  alt="Satya Kiran Steam Avatar"
                   className="mgl-steam-avatar"
                 />
                 <span className="mgl-steam-avatar-status" aria-hidden="true" />
@@ -219,7 +219,7 @@ const MyGameList = () => {
                     In-Game • {primaryNowPlaying.title}
                   </span>
                 </div>
-                <h1 className="mgl-title">Satyakiran</h1>
+                <h1 className="mgl-title">Satya Kiran</h1>
                 <p className="mgl-subtitle">
                   Personal game log, ratings, reviews, and live playing status.
                 </p>

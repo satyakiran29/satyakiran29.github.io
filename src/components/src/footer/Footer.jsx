@@ -81,7 +81,7 @@ function Footer() {
       <SocialMedia>
         <SocialMediaWrap>
           <WebsiteRights>
-            <span>Developed by Satyakiran © {currentYear}</span>
+            <span>Developed by Satya Kiran © {currentYear}</span>
             <span style={{ margin: '0 8px', opacity: 0.3 }}>•</span>
             <a href="/freelance" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 500 }} title="Freelance Services & Project Inquiries">
               Freelance & Hire

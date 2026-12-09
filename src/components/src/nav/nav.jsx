@@ -239,7 +239,7 @@ function NavBar() {
               <div className="mobile-avatar-ring">
                 <img
                   src="https://avatars.githubusercontent.com/u/87798342?v=4"
-                  alt="Satyakiran"
+                  alt="Satya Kiran"
                   className="mobile-header-avatar"
                 />
               </div>

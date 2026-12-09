@@ -20,14 +20,14 @@
       })();
     </script>
     <meta name="msapplication-TileColor" content="#0a0a0b" />
-    <meta name="author" content="Satyakiran" />
+    <meta name="author" content="Satya Kiran" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
     <!-- Primary Meta Tags -->
-    <title>Satyakiran | Full-Stack Web Developer & Android Dev</title>
-    <meta name="title" content="Satyakiran | Full-Stack Web Developer & Android Dev" />
-    <meta name="description" content="Official portfolio of Satyakiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
-    <meta name="keywords" content="Satyakiran, Satyakiran Portfolio, Full-Stack Developer, Freelance Web Developer, Freelance Android Developer, Hire React Developer, Hire Full Stack Developer, Android Developer, React Developer, Django, Web Developer, SkDev, Aniset, Anify, GuardianAI, Linux, Open Source, Software Engineer" />
+    <title>Satya Kiran | Full-Stack Web Developer & Android Dev</title>
+    <meta name="title" content="Satya Kiran | Full-Stack Web Developer & Android Dev" />
+    <meta name="description" content="Official portfolio of Satya Kiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
+    <meta name="keywords" content="Satya Kiran, Satyakiran, Satya Kiran Portfolio, Full-Stack Developer, Freelance Web Developer, Freelance Android Developer, Hire React Developer, Hire Full Stack Developer, Android Developer, React Developer, Django, Web Developer, SkDev, Aniset, Anify, GuardianAI, Linux, Open Source, Software Engineer" />
     <link rel="canonical" href="https://satyakiran.vercel.app/" />
 
     <!-- Favicons & App Icons -->
@@ -40,10 +40,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Satyakiran Portfolio" />
+    <meta property="og:site_name" content="Satya Kiran Portfolio" />
     <meta property="og:url" content="https://satyakiran.vercel.app/" />
-    <meta property="og:title" content="Satyakiran | Full-Stack Web Developer & Android Dev" />
-    <meta property="og:description" content="Official portfolio of Satyakiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
+    <meta property="og:title" content="Satya Kiran | Full-Stack Web Developer & Android Dev" />
+    <meta property="og:description" content="Official portfolio of Satya Kiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
     <meta property="og:image" content="https://satyakiran.vercel.app/og-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -53,8 +53,8 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://satyakiran.vercel.app/" />
-    <meta name="twitter:title" content="Satyakiran | Full-Stack Web Developer & Android Dev" />
-    <meta name="twitter:description" content="Official portfolio of Satyakiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
+    <meta name="twitter:title" content="Satya Kiran | Full-Stack Web Developer & Android Dev" />
+    <meta name="twitter:description" content="Official portfolio of Satya Kiran – Full-Stack Web Developer, Android Developer, and Freelance Software Engineer. Explore web apps, published Android apps, and hire for custom projects." />
     <meta name="twitter:image" content="https://satyakiran.vercel.app/og-card.png" />
     <meta name="twitter:creator" content="@satyakiran29" />
 
@@ -71,7 +71,7 @@
         {
           "@type": "Person",
           "@id": "https://satyakiran.vercel.app/#person",
-          "name": "Satyakiran",
+          "name": "Satya Kiran",
           "url": "https://satyakiran.vercel.app/",
           "image": "https://avatars.githubusercontent.com/u/87798342?v=4",
           "jobTitle": "Full-Stack Web Developer & Android Developer",
@@ -100,8 +100,8 @@
           "@type": "WebSite",
           "@id": "https://satyakiran.vercel.app/#website",
           "url": "https://satyakiran.vercel.app/",
-          "name": "Satyakiran Portfolio",
-          "description": "Official portfolio of Satyakiran showcasing full-stack web projects, Android apps, UI/UX designs, freelance services, and technical certifications.",
+          "name": "Satya Kiran Portfolio",
+          "description": "Official portfolio of Satya Kiran showcasing full-stack web projects, Android apps, UI/UX designs, freelance services, and technical certifications.",
           "datePublished": "2024-01-01T00:00:00+05:30",
           "dateModified": "2026-11-26T00:08:00+05:30",
           "inLanguage": "en-US",
@@ -113,19 +113,25 @@
     }
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NN9KRF46KZ"></script>
+    <!-- Google tag (gtag.js) - skip on localhost/local preview -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-NN9KRF46KZ');
+      (function () {
+        var h = window.location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1' || window.location.protocol === 'file:') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NN9KRF46KZ';
+        document.head.appendChild(s);
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-NN9KRF46KZ');
+      })();
     </script>
 </head>
 
 <body>
-    <noscript>You need to enable JavaScript to view Satyakiran's portfolio.</noscript>
+    <noscript>You need to enable JavaScript to view Satya Kiran's portfolio.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>
 </body>

@@ -124,24 +124,24 @@ const Home = () => {
   return (
     <div className="home-wrapper">
       <Helmet>
-        <title>Satyakiran | Full-Stack Web Developer & Android Dev</title>
-        <meta name="description" content="Official portfolio of Satyakiran, a passionate Full-Stack Web Developer, Android Developer, and Linux enthusiast. Explore projects, certifications, and technical experience." />
-        <meta name="keywords" content="Satyakiran, Satyakiran portfolio, web developer, Android developer, full stack engineer, react developer, SkDev, Anify, Aniset" />
+        <title>Satya Kiran | Full-Stack Web Developer & Android Dev</title>
+        <meta name="description" content="Official portfolio of Satya Kiran, a passionate Full-Stack Web Developer, Android Developer, and Linux enthusiast. Explore projects, certifications, and technical experience." />
+        <meta name="keywords" content="Satya Kiran, Satyakiran, Satya Kiran portfolio, web developer, Android developer, full stack engineer, react developer, SkDev, Anify, Aniset" />
         <link rel="canonical" href="https://satyakiran.vercel.app/" />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Satyakiran Portfolio" />
+        <meta property="og:site_name" content="Satya Kiran Portfolio" />
         <meta property="og:url" content="https://satyakiran.vercel.app/" />
-        <meta property="og:title" content="Satyakiran | Full-Stack Web Developer & Android Dev" />
-        <meta property="og:description" content="Discover projects, experience, and certifications on the official portfolio site of Satyakiran." />
+        <meta property="og:title" content="Satya Kiran | Full-Stack Web Developer & Android Dev" />
+        <meta property="og:description" content="Discover projects, experience, and certifications on the official portfolio site of Satya Kiran." />
         <meta property="og:image" content="https://satyakiran.vercel.app/og-card.png" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://satyakiran.vercel.app/" />
-        <meta name="twitter:title" content="Satyakiran | Full-Stack Web Developer & Android Dev" />
-        <meta name="twitter:description" content="Discover projects, experience, and certifications on the official portfolio site of Satyakiran." />
+        <meta name="twitter:title" content="Satya Kiran | Full-Stack Web Developer & Android Dev" />
+        <meta name="twitter:description" content="Discover projects, experience, and certifications on the official portfolio site of Satya Kiran." />
         <meta name="twitter:image" content="https://satyakiran.vercel.app/og-card.png" />
         <meta name="twitter:creator" content="@satyakiran29" />
       </Helmet>
@@ -163,13 +163,16 @@ const Home = () => {
             </Link>
           </div>
           <h1 className="hero-title">
-            Hi, I'm Satyakiran
+            Hi, I'm Satya Kiran
           </h1>
           <p className="hero-subtitle">
             <span className="typewriter-js">
               {displayed}
               <span className={`tw-cursor${erasing ? ' tw-cursor--erasing' : ''}`}>|</span>
             </span>
+          </p>
+          <p className="hero-caption">
+            Started with web development. Somehow ended up in Blender, UI/UX, Android, and everything else.
           </p>
           <div className="hero-actions">
             <Link to="/freelance" className="btn-primary">
@@ -265,7 +268,7 @@ const Home = () => {
             <div className="resume-modal-body">
               <iframe
                 src="/resume.pdf#view=FitH"
-                title="Satyakiran Resume PDF"
+                title="Satya Kiran Resume PDF"
                 className="resume-modal-frame"
               />
             </div>

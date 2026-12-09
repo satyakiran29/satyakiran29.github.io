@@ -507,7 +507,7 @@ const Freelance = () => {
   // Construct inquiry message text
   const getFormattedInquiryText = () => {
     return (
-      `Hi Satyakiran,\n\n` +
+      `Hi Satya Kiran,\n\n` +
       `I would like to discuss a freelance project with you:\n\n` +
       `• Project Type: ${projectType}\n` +
       `• Estimated Budget: ${budget}\n` +
@@ -550,14 +550,14 @@ const Freelance = () => {
       {
         "@type": "ProfessionalService",
         "@id": "https://satyakiran.vercel.app/freelance#service",
-        "name": "Satyakiran Freelance Software Development",
+        "name": "Satya Kiran Freelance Software Development",
         "url": "https://satyakiran.vercel.app/freelance",
         "image": "https://avatars.githubusercontent.com/u/87798342?v=4",
-        "description": "Professional freelance full-stack web development and native Android application development services by Satyakiran.",
+        "description": "Professional freelance full-stack web development and native Android application development services by Satya Kiran.",
         "provider": {
           "@type": "Person",
           "@id": "https://satyakiran.vercel.app/#person",
-          "name": "Satyakiran",
+          "name": "Satya Kiran",
           "url": "https://satyakiran.vercel.app/"
         },
         "areaServed": {
@@ -614,26 +614,26 @@ const Freelance = () => {
   return (
     <div className="freelance-page">
       <Helmet>
-        <title>Hire Satyakiran | Freelance Full-Stack & Android Developer</title>
+        <title>Hire Satya Kiran | Freelance Full-Stack & Android Developer</title>
         <meta
           name="description"
-          content="Hire Satyakiran, a Freelance Full-Stack Web & Android Developer. Specializing in high-performance React & Node web apps, native Android apps, and UI/UX design. Request a quote."
+          content="Hire Satya Kiran, a Freelance Full-Stack Web & Android Developer. Specializing in high-performance React & Node web apps, native Android apps, and UI/UX design. Request a quote."
         />
         <meta
           name="keywords"
-          content="Hire Web Developer, Freelance Full-Stack Developer, Freelance React Developer, Android App Developer for Hire, UI/UX Designer, Satyakiran Freelance, Native Android Developer, Hire Kotlin Developer, Hire Node.js Developer, Mobile App Freelancer, Custom Web Development"
+          content="Hire Web Developer, Freelance Full-Stack Developer, Freelance React Developer, Android App Developer for Hire, UI/UX Designer, Satya Kiran Freelance, Satyakiran Freelance, Native Android Developer, Hire Kotlin Developer, Hire Node.js Developer, Mobile App Freelancer, Custom Web Development"
         />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href="https://satyakiran.vercel.app/freelance" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Satyakiran Portfolio" />
+        <meta property="og:site_name" content="Satya Kiran Portfolio" />
         <meta property="og:url" content="https://satyakiran.vercel.app/freelance" />
-        <meta property="og:title" content="Hire Satyakiran | Freelance Full-Stack & Android Developer" />
+        <meta property="og:title" content="Hire Satya Kiran | Freelance Full-Stack & Android Developer" />
         <meta
           property="og:description"
-          content="Hire Satyakiran for high-performance full-stack web applications, native Android development, and UI/UX design. Published Play Store apps and fast turnaround."
+          content="Hire Satya Kiran for high-performance full-stack web applications, native Android development, and UI/UX design. Published Play Store apps and fast turnaround."
         />
         <meta property="og:image" content="https://satyakiran.vercel.app/og-card.png" />
         <meta property="og:locale" content="en_US" />
@@ -641,10 +641,10 @@ const Freelance = () => {
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://satyakiran.vercel.app/freelance" />
-        <meta name="twitter:title" content="Hire Satyakiran | Freelance Full-Stack & Android Developer" />
+        <meta name="twitter:title" content="Hire Satya Kiran | Freelance Full-Stack & Android Developer" />
         <meta
           name="twitter:description"
-          content="Hire Satyakiran for high-performance full-stack web applications, native Android development, and UI/UX design. Published Play Store apps and fast turnaround."
+          content="Hire Satya Kiran for high-performance full-stack web applications, native Android development, and UI/UX design. Published Play Store apps and fast turnaround."
         />
         <meta name="twitter:image" content="https://satyakiran.vercel.app/og-card.png" />
         <meta name="twitter:creator" content="@satyakiran29" />
@@ -953,7 +953,7 @@ const Freelance = () => {
             <div className="spotlight-header">
               <img
                 src="https://avatars.githubusercontent.com/u/87798342?v=4"
-                alt="Satyakiran"
+                alt="Satya Kiran"
                 className="spotlight-avatar"
               />
               <div className="spotlight-title-group">

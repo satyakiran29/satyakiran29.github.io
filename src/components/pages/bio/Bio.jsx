@@ -171,24 +171,24 @@ const ProfileCard = () => {
   return (
     <>
       <Helmet>
-        <title>Satyakiran | Links & Bio</title>
-        <meta name="description" content="Connect with Satyakiran – Full-Stack & Android Developer, Gamer, and Freelance Engineer. Access developer portfolio, freelance services, blog, and social links." />
-        <meta name="keywords" content="Satyakiran, developer bio, freelance developer, hire developer, Linktree, portfolio, gamer, web developer, Android developer, Play Store developer" />
+        <title>Satya Kiran | Links & Bio</title>
+        <meta name="description" content="Connect with Satya Kiran – Full-Stack & Android Developer, Gamer, and Freelance Engineer. Access developer portfolio, freelance services, blog, and social links." />
+        <meta name="keywords" content="Satya Kiran, Satyakiran, developer bio, freelance developer, hire developer, Linktree, portfolio, gamer, web developer, Android developer, Play Store developer" />
         <link rel="canonical" href="https://satyakiran.vercel.app/bio" />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="profile" />
-        <meta property="og:site_name" content="Satyakiran Portfolio" />
+        <meta property="og:site_name" content="Satya Kiran Portfolio" />
         <meta property="og:url" content="https://satyakiran.vercel.app/bio" />
-        <meta property="og:title" content="Satyakiran | Links & Bio" />
-        <meta property="og:description" content="Connect with Satyakiran – Full-Stack & Android Developer, Gamer, and Freelance Engineer. Access developer portfolio, freelance services, blog, and social links." />
+        <meta property="og:title" content="Satya Kiran | Links & Bio" />
+        <meta property="og:description" content="Connect with Satya Kiran – Full-Stack & Android Developer, Gamer, and Freelance Engineer. Access developer portfolio, freelance services, blog, and social links." />
         <meta property="og:image" content="https://satyakiran.vercel.app/og-card.png" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://satyakiran.vercel.app/bio" />
-        <meta name="twitter:title" content="Bio & Links | Satyakiran" />
-        <meta name="twitter:description" content="Explore social links, gaming profiles, freelance services, and developer portfolio of Satyakiran." />
+        <meta name="twitter:title" content="Bio & Links | Satya Kiran" />
+        <meta name="twitter:description" content="Explore social links, gaming profiles, freelance services, and developer portfolio of Satya Kiran." />
         <meta name="twitter:image" content="https://satyakiran.vercel.app/og-card.png" />
         <meta name="twitter:creator" content="@satyakiran29" />
       </Helmet>
@@ -231,7 +231,7 @@ const ProfileCard = () => {
               </div>
             </div>
           </div>
-          <h2 className="b_name gradient-text">Satyakiran</h2>
+          <h2 className="b_name gradient-text">Satya Kiran</h2>
           <p className="b_title">Gamer & Web Developer</p>
 
           <div className="b_info-buttons">

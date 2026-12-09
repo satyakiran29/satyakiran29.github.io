@@ -1,4 +1,4 @@
-# Satyakiran's Portfolio
+# Satya Kiran's Portfolio
 
 [![Live Site](https://img.shields.io/badge/Live%20Demo-satyakiran.vercel.app-7f5af0?style=for-the-badge&logo=vercel&logoColor=white)](https://satyakiran.vercel.app/)
 [![React](https://img.shields.io/badge/React-19.2.4-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
@@ -7,7 +7,7 @@
 [![Last Updated](https://img.shields.io/badge/Updated-September%202026-orange?style=for-the-badge)](https://github.com/satyakiran29/satyakiran29.github.io)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> **Official portfolio website of Satyakiran** — Full-Stack Web Developer, Android Developer, and Open Source Creator.
+> **Official portfolio website of Satya Kiran** — Full-Stack Web Developer, Android Developer, and Open Source Creator.
 
 The live application is hosted at **[satyakiran.vercel.app](https://satyakiran.vercel.app/)**. *(Updated: September 2026)*
 
@@ -168,7 +168,7 @@ graph TD
 
 ## 👤 Maintainer
 
-**Satyakiran**
+**Satya Kiran**
 - GitHub: [@satyakiran29](https://github.com/satyakiran29)
 - LinkedIn: [satyakiran29](https://in.linkedin.com/in/satyakiran29)
 - Play Store: [SkDev Console](https://play.google.com/store/apps/dev?id=9166037782169864125)
