@@ -13,6 +13,7 @@ import foodscapeImg from "./imgs/Project/foodscape.svg";
 
 export const projects = [
     {
+      slug: "anify",
       title: "Anify - Ultimate Personalization",
       description:
         "Give your phone a complete makeover with Anify, the ultimate personalization app for Android. Get access to ready-to-use widgets, HD wallpapers, and trending ringtones—all in one app, with no KWGT required.",
@@ -20,6 +21,12 @@ export const projects = [
       badge: "Google Play",
       playStore: true,
       actionLabel: "Get on Google Play",
+      playStoreStats: {
+        rating: "5.0",
+        reviews: "22 reviews",
+        downloads: "500+",
+        release: "Free • IAP",
+      },
       highlights: [
         "No KWGT required — native widgets out of the box",
         "Curated HD wallpapers and trending ringtones",
@@ -27,15 +34,28 @@ export const projects = [
       ],
       caseStudy: {
         role: "Creator & Android Developer",
-        problem: "Most Android home-screen widget packs require paid third-party apps like KWGT, creating friction for casual users.",
+        architectureLayers: [
+          { label: "Client", value: "Native Android (AppWidgetProvider)" },
+          { label: "Media Pipeline", value: "Cached HD Wallpapers & Audio Loader" },
+          { label: "Distribution", value: "Google Play Store (com.skdev.anify)" },
+        ],
+        problems: [
+          "Most Android widget packs require paid third-party hosts like KWGT, adding cost and setup friction.",
+          "Separating wallpapers, ringtones, and home-screen widgets across multiple apps bloated users' setup flow.",
+        ],
+        solutions: [
+          "Engineered standalone native AppWidgetProviders requiring zero external launchers or paid hosts.",
+          "Unified widgets, HD wallpapers, and trending ringtones into a single Play Store release with cached asset loading.",
+        ],
         architecture: "Native Android app with built-in widget providers, optimized image caching for HD wallpapers, and cloud-synced ringtone/preset assets.",
-        outcome: "Published on Google Play Store with zero external dependencies required for end users."
+        outcome: "500+ Downloads and a 5.0★ rating (22 reviews) on Google Play Store with zero external dependencies required."
       },
       image: anify_bg,
       projectLink: "https://play.google.com/store/apps/details?id=com.skdev.anify",
       category: "Mobile",
     },
     {
+      slug: "aniset",
       title: "Aniset - Kwgt Widgets & Klwp",
       description:
         "Transform your Android Home Screen with Aniset - Anime KWGT Widgets & KLWP! Elevate your device customization to a whole new level with anime-inspired widgets and themes.",
@@ -43,6 +63,12 @@ export const projects = [
       badge: "Google Play",
       playStore: true,
       actionLabel: "Get on Google Play",
+      playStoreStats: {
+        rating: "4.9",
+        reviews: "15 reviews",
+        downloads: "100+",
+        release: "Google Play App",
+      },
       highlights: [
         "Kotlin client with Firebase cloud asset sync",
         "Anime-inspired KWGT widgets & KLWP setups",
@@ -50,15 +76,28 @@ export const projects = [
       ],
       caseStudy: {
         role: "Creator & Android Developer",
-        problem: "Anime customization fans lacked a unified, regularly updated pack of cohesive KWGT widgets and KLWP themes.",
+        architectureLayers: [
+          { label: "Client", value: "Kotlin Android App" },
+          { label: "Preset Engine", value: "JSON Manifests + KWGT/KLWP" },
+          { label: "Cloud Sync", value: "Firebase Storage & Remote Updates" },
+        ],
+        problems: [
+          "Anime home-screen customization lacked a cohesive pack of matching widgets and wallpaper themes.",
+          "Requiring full Play Store APK rebuilds for every small preset update slowed content drops.",
+        ],
+        solutions: [
+          "Designed 17+ cohesive anime-inspired widget presets & KLWP setups tailored for dark/AMOLED screens.",
+          "Paired Kotlin Android UI with JSON manifests & Firebase cloud storage for streamlined preset updates.",
+        ],
         architecture: "Kotlin-based Android client backed by Firebase cloud storage & JSON manifests for over-the-air preset additions.",
-        outcome: "Published on Google Play Store with 5-star user reviews and active long-term users."
+        outcome: "100+ Downloads and a 4.9★ rating (15 reviews) on Google Play Store with active long-term users."
       },
       image: anisetAppImg,
       projectLink: "https://play.google.com/store/apps/details?id=com.skdev.aniset",
       category: "Mobile",
     },
     {
+      slug: "skdev",
       title: "SkDev App Showcase",
       description:
         "A modern, responsive web application serving as a centralized hub to showcase Android applications published on the Google Play Store. It also features news updates, FAQs, and a support/donation platform.",
@@ -73,7 +112,19 @@ export const projects = [
       ],
       caseStudy: {
         role: "Full-Stack Web Developer",
-        problem: "Users across Anify and Aniset needed one central portal for app updates, FAQs, and support links.",
+        architectureLayers: [
+          { label: "Frontend", value: "React + Vite SPA" },
+          { label: "Routing", value: "React Router" },
+          { label: "Hosting", value: "skdev.psatyakiran.in" },
+        ],
+        problems: [
+          "Users across Anify and Aniset needed one central portal for release changelogs, FAQs, and support links.",
+          "Play Store listings alone couldn't host interactive FAQs or direct support channels.",
+        ],
+        solutions: [
+          "Built a modular React + Vite hub linking every SkDev Android app, FAQ section, and update feed in one place.",
+          "Designed mobile-first responsive cards for instant discovery across phones and desktop browsers.",
+        ],
         architecture: "Modular React + Vite SPA with React Router navigation and responsive product showcase sections.",
         outcome: "Deployed live at skdev.psatyakiran.in as the official hub for SkDev Android apps."
       },
@@ -83,6 +134,7 @@ export const projects = [
       category: "Web",
     },
     {
+      slug: "guardianai",
       title: "GuardianAI",
       description:
         "A B.Tech Full Stack Internship (FSI) demo prototype (not intended for public release) demonstrating an emergency safety and incident command workflow—combining an Android client (Java & XML) with a Django & Supabase prototype dashboard for panic triggers, GPS telemetry, and safety chat.",
@@ -97,7 +149,19 @@ export const projects = [
       ],
       caseStudy: {
         role: "Lead Architect (B.Tech FSI Demo Prototype)",
-        problem: "Explore a unified prototype linking instant mobile SOS triggers with role-isolated guardian tracking and incident dispatch.",
+        architectureLayers: [
+          { label: "Mobile Client", value: "Android (Java + XML)" },
+          { label: "API Layer", value: "Django REST Backend" },
+          { label: "Realtime Data", value: "Supabase Realtime + GPS Telemetry" },
+        ],
+        problems: [
+          "Academic safety systems often separate mobile SOS triggers from real-time dispatcher telemetry.",
+          "Guardians needed role-isolated live location and safety chat during simulated alert flows.",
+        ],
+        solutions: [
+          "Connected Android shake/voice SOS triggers to a Django REST API streaming live GPS coordinates.",
+          "Built a web command prototype powered by Supabase Realtime for instant alert monitoring and chat.",
+        ],
         architecture: "Android client (Java + XML) streaming telemetry and panic events to a Django REST backend backed by Supabase Realtime.",
         outcome: "Built and verified end-to-end as a B.Tech Full Stack Internship (FSI) prototype (not for public release)."
       },
@@ -107,43 +171,102 @@ export const projects = [
       category: "Mobile",
     },
     {
+      slug: "anify-web",
       title: "Anify Website",
       description:
         "A sleek, premium, and dynamic landing page website for Anify Widgets showcasing beautifully crafted widget designs. Built with React and Vite, the website features a modern glassmorphic aesthetic, smooth animations, and a fully responsive layout.",
       tags: ["React.js", "Vite", "Web", "UI/UX"],
+      caseStudy: {
+        role: "Frontend & UI/UX Developer",
+        architectureLayers: [
+          { label: "UI", value: "React.js + Glassmorphism" },
+          { label: "Bundler", value: "Vite" },
+          { label: "Destination", value: "Play Store Conversion" },
+        ],
+        problems: [
+          "Needed a dedicated showcase site to preview Anify widget packs clearly on mobile and desktop.",
+        ],
+        solutions: [
+          "Built a fast responsive React + Vite landing page with curated widget previews and direct Play Store CTAs.",
+        ],
+        outcome: "Live companion showcase at anify.psatyakiran.in."
+      },
       image: anifyWebImg,
       projectLink: "https://anify.psatyakiran.in/",
       githubLink: "https://github.com/satyakiran29/Anify_web",
       category: "Web",
     },
     {
+      slug: "aniset-web",
       title: "Aniset - WebSite",
       description:
         "To Showcase About Aniset Android App and it's widgets website",
       tags: ["Website", "ReactJs", "Css", "UI/UX"],
+      caseStudy: {
+        role: "Frontend Developer",
+        architectureLayers: [
+          { label: "Frontend", value: "React.js + Custom CSS" },
+          { label: "Media", value: "Preset Showcase Gallery" },
+          { label: "Hosting", value: "aniset.vercel.app" },
+        ],
+        problems: [
+          "Visitors needed a dedicated web gallery to browse Aniset widgets before installing on Android.",
+        ],
+        solutions: [
+          "Created a visual preset gallery and overview portal deployed on Vercel at aniset.vercel.app.",
+        ],
+        outcome: "Live showcase linking web visitors directly to Aniset on Google Play."
+      },
       image: anisetweb,
       projectLink: "https://aniset.vercel.app/",
       githubLink: "https://github.com/satyakiran29/Aniset_Web",
       category: "Web",
     },
     {
+      slug: "gmrit-events",
       title: "GMRIT Student Event Management System",
       description:
         "The GMRIT Student Event Management System is a lightweight, web-based platform tailored for tracking, managing, and registering for events across various student chapters. Built using PHP and MySQL, it provides a centralized portal for students to discover opportunities and for administrators to oversee chapter activities.",
       tags: ["PHP", "MySQL", "Web", "Hackathon 2025"],
+      caseStudy: {
+        role: "Full-Stack Developer (Hackathon 2025)",
+        architectureLayers: [
+          { label: "Frontend", value: "HTML / CSS / JS" },
+          { label: "Backend", value: "PHP" },
+          { label: "Database", value: "MySQL" },
+        ],
+        problems: [
+          "Student chapter events and registrations were scattered without one centralized campus portal.",
+        ],
+        solutions: [
+          "Built a PHP & MySQL portal for event discovery, student registration tracking, and chapter admin views.",
+        ],
+        outcome: "Delivered during Hackathon 2025 with centralized student registration and admin management."
+      },
       image: gmritEventsImg,
       projectLink: "#",
       githubLink: "https://github.com/satyakiran29/hackthon_2025_Web",
       category: "Web",
     },
     {
+      slug: "mernshop",
       title: "MernShop - Full Stack eCommerce Platform",
       description:
         "A modern, responsive, and feature-rich complete MERN-stack eCommerce platform. Built with React.js, Tailwind CSS, Vite for the frontend, and Node.js, Express.js, MongoDB for the backend. It offers an exceptionally fast, fluid, and premium shopping experience for both customers and administrators.",
       tags: ["React.js", "Tailwind CSS", "Vite", "Node.js", "Express.js", "MongoDB"],
       caseStudy: {
         role: "Full-Stack Developer",
-        problem: "Build a fast end-to-end storefront and admin inventory system with clean separation between customer and admin workflows.",
+        architectureLayers: [
+          { label: "Frontend", value: "React + Tailwind CSS + Vite" },
+          { label: "Backend API", value: "Node.js + Express.js REST" },
+          { label: "Database", value: "MongoDB" },
+        ],
+        problems: [
+          "Needed a fast end-to-end storefront and inventory panel with clean customer/admin separation.",
+        ],
+        solutions: [
+          "Built a React + Tailwind CSS storefront wired to Express.js APIs and MongoDB collections for products, cart, and admin controls.",
+        ],
         architecture: "React + Tailwind CSS + Vite frontend paired with Express.js REST APIs and MongoDB persistence.",
         outcome: "Deployed live at mernshop.psatyakiran.in with full product catalog, cart, and admin management."
       },
@@ -153,33 +276,76 @@ export const projects = [
       category: "Web",
     },
     {
-      title: "SatyaKiran Portfolio",
+      slug: "portfolio",
+      title: "Satya Kiran Portfolio",
       description:
-        "A personal portfolio website built using ReactJs and CSS. The website showcases my projects, skills, and contact information.",
-      tags: ["Website", "ReactJs", "Css", "UI/UX"],
+        "A personal portfolio website built using React.js and CSS, showcasing full-stack web apps, Play Store releases, UI/UX presets, Blender 3D renders, and contact channels.",
+      tags: ["Website", "React.js", "CSS", "UI/UX"],
+      caseStudy: {
+        role: "Designer & Full-Stack Developer",
+        architectureLayers: [
+          { label: "Frontend", value: "React 19 + React Router" },
+          { label: "Build & DX", value: "Vite + Command Palette (Ctrl+K)" },
+          { label: "Hosting", value: "Vercel Edge (satyakiran.vercel.app)" },
+        ],
+        problems: [
+          "Needed one unified home for Android Play Store apps, web builds, UI designs, Blender art, and freelance inquiries.",
+        ],
+        solutions: [
+          "Built a dark/light themeable SPA with deep-linkable modals, Ctrl+K search navigation, and dedicated /freelance, /bio, and /mygamelist routes.",
+        ],
+        outcome: "Hosted live at satyakiran.vercel.app with structured SEO schemas and fast client-side navigation."
+      },
       image: satyakiranimg,      
       projectLink: "https://satyakiran.vercel.app/",
       githubLink: "https://github.com/satyakiran29/satyakiran29.github.io",
       category: "Web",
     },
     {
+      slug: "student-results",
       title: "Student Results Management System",
       description:
         "A web application for managing student results, built using Php and Mysql. The application allows teachers to input and manage student results efficiently.",
       tags: ["Website", "CSS", "HTML", "PHP", "MySQL"],
+      caseStudy: {
+        role: "Full-Stack Developer",
+        architectureLayers: [
+          { label: "Frontend", value: "HTML + CSS" },
+          { label: "Backend", value: "PHP" },
+          { label: "Database", value: "MySQL" },
+        ],
+        problems: [
+          "Manual result entry and lookup created bottlenecks for teachers and students.",
+        ],
+        solutions: [
+          "Built structured PHP forms backed by MySQL tables for storing, editing, and viewing student marks.",
+        ],
+        outcome: "Hosted at web.skdev.rf.gd for streamlined student results entry and lookup."
+      },
       image: student,
       projectLink: "https://web.skdev.rf.gd/",
       githubLink: "https://github.com/satyakiran29/Student_mangement_system",
       category: "Web",
     },
     {
+      slug: "otis",
       title: "Online Temple Information System",
       description:
         "Built as a B.Tech 3rd Year (6th Semester) Mini Project — a comprehensive information portal featuring a dynamic landing page and developer profiles, with secure role-based login functionality to manage access controls across user tiers.",
       tags: ["Mini Project", "B.Tech 3rd Year • 6th Sem", "React.js", "Node.js", "Express.js"],
       caseStudy: {
         role: "Full-Stack Developer (B.Tech 6th Sem Mini Project)",
-        problem: "Provide visitors and temple administrators with structured schedules, information pages, and tiered role-based portal access.",
+        architectureLayers: [
+          { label: "Frontend", value: "React.js UI" },
+          { label: "Backend", value: "Node.js + Express.js" },
+          { label: "Access Control", value: "Role-Based Auth Tiers" },
+        ],
+        problems: [
+          "Visitors and temple administrators needed separated access tiers and structured portal pages.",
+        ],
+        solutions: [
+          "Built a React.js portal connected to an Express.js backend enforcing role-based authentication across user tiers.",
+        ],
         architecture: "React.js frontend integrated with a Node.js + Express.js backend handling authenticated role-based routes.",
         outcome: "Delivered as a B.Tech 3rd Year (6th Semester) Mini Project and hosted at otis.psatyakiran.in."
       },
@@ -189,10 +355,26 @@ export const projects = [
       category: "Web",
     },
     {
+      slug: "foodscape",
       title: "Foodscape Web Application",
       description:
         "Developed a MERN stack web application featuring a highly engaging reels-style video feed integration. Built efficient RESTful APIs to manage content delivery and user interactions in projects.",
       tags: ["MongoDB", "Express.js", "React.js", "Node.js"],
+      caseStudy: {
+        role: "MERN Stack Developer",
+        architectureLayers: [
+          { label: "Frontend", value: "React.js Video Feed UI" },
+          { label: "API", value: "Node.js + Express.js REST" },
+          { label: "Database", value: "MongoDB" },
+        ],
+        problems: [
+          "Short-form food discovery needed smooth vertical feed playback tied to fast API delivery.",
+        ],
+        solutions: [
+          "Implemented RESTful Express.js + MongoDB APIs powering a reels-style React video feed and user interactions.",
+        ],
+        outcome: "Completed end-to-end MERN prototype supporting interactive reels-style media feeds."
+      },
       image: foodscapeImg,
       githubLink: "#",
       category: "Web",

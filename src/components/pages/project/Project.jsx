@@ -12,16 +12,25 @@ import {
   FaDownload,
   FaCheckCircle,
   FaLink,
-  FaCheck
+  FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
+  FaLayerGroup,
+  FaUsers
 } from "react-icons/fa";
+import { projects, testimonies } from "../../../data/projectsData";
 
-const getProjectSlug = (title) =>
-  title
+const getProjectSlug = (projectOrTitle) => {
+  if (projectOrTitle && typeof projectOrTitle === "object") {
+    if (projectOrTitle.slug) return projectOrTitle.slug;
+    return getProjectSlug(projectOrTitle.title || "");
+  }
+  return String(projectOrTitle || "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+};
 
-import { projects, testimonies } from "../../../data/projectsData";
 const ProjectCard = ({
   title,
   description,
@@ -31,6 +40,7 @@ const ProjectCard = ({
   githubLink,
   badge,
   playStore,
+  playStoreStats,
   apkLink,
   repoStats,
   highlightQuery,
@@ -121,6 +131,11 @@ const ProjectCard = ({
               <FaStar /> {repoStats.stars}
             </span>
           )}
+          {playStoreStats && (
+            <span className="project-metric-pill project-metric-pill--play" title="Google Play Store Stats">
+              <FaStar /> {playStoreStats.rating} • {playStoreStats.downloads}
+            </span>
+          )}
         </div>
       </div>
     </div>
@@ -163,11 +178,34 @@ const Project = () => {
   const [copiedProjectLink, setCopiedProjectLink] = useState(false);
   const [repoMetrics, setRepoMetrics] = useState({});
 
+  // Filter projects by search term first so category badges show live matching counts
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const searchMatchedProjects = projects.filter(p => {
+    return (
+      !normalizedSearch ||
+      p.title.toLowerCase().includes(normalizedSearch) ||
+      p.description.toLowerCase().includes(normalizedSearch) ||
+      p.tags.some(tag => tag.toLowerCase().includes(normalizedSearch))
+    );
+  });
+
+  const categoryCounts = categories.reduce((acc, cat) => {
+    acc[cat] =
+      cat === "All"
+        ? searchMatchedProjects.length
+        : searchMatchedProjects.filter((p) => p.category === cat).length;
+    return acc;
+  }, {});
+
+  const filteredProjects = searchMatchedProjects.filter(
+    (p) => selectedCategory === "All" || p.category === selectedCategory
+  );
+
   const openProjectModal = (project) => {
     setSelectedProject(project);
     setCopiedProjectLink(false);
     const next = new URLSearchParams(searchParams);
-    next.set("project", getProjectSlug(project.title));
+    next.set("project", getProjectSlug(project));
     setSearchParams(next, { replace: true });
   };
 
@@ -181,13 +219,23 @@ const Project = () => {
     }
   };
 
+  const navigateProjectModal = (direction) => {
+    if (!selectedProject) return;
+    const pool = filteredProjects.length ? filteredProjects : projects;
+    const idx = pool.findIndex((p) => getProjectSlug(p) === getProjectSlug(selectedProject));
+    const currentIdx = idx === -1 ? 0 : idx;
+    const nextIdx = (currentIdx + direction + pool.length) % pool.length;
+    openProjectModal(pool[nextIdx]);
+  };
+
   useEffect(() => {
     const param = searchParams.get("project");
     if (!param) return;
     const normalized = param.toLowerCase().trim();
     const match =
-      projects.find((p) => getProjectSlug(p.title) === normalized) ||
-      projects.find((p) => getProjectSlug(p.title).startsWith(normalized));
+      projects.find((p) => getProjectSlug(p) === normalized) ||
+      projects.find((p) => getProjectSlug(p).startsWith(normalized)) ||
+      projects.find((p) => p.title.toLowerCase().includes(normalized));
     if (match) {
       setSelectedProject(match);
     }
@@ -229,20 +277,22 @@ const Project = () => {
   }, []);
 
   useEffect(() => {
-    const handleEsc = (e) => {
+    const handleKey = (e) => {
       if (e.key === "Escape") closeProjectModal();
+      else if (e.key === "ArrowLeft") navigateProjectModal(-1);
+      else if (e.key === "ArrowRight") navigateProjectModal(1);
     };
     if (selectedProject) {
-      window.addEventListener("keydown", handleEsc);
+      window.addEventListener("keydown", handleKey);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
     return () => {
-      window.removeEventListener("keydown", handleEsc);
+      window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
     };
-  }, [selectedProject]);
+  }, [selectedProject, filteredProjects]);
 
   useEffect(() => {
     const handleSkillFilter = (e) => {
@@ -253,29 +303,6 @@ const Project = () => {
     window.addEventListener("filter-projects-by-skill", handleSkillFilter);
     return () => window.removeEventListener("filter-projects-by-skill", handleSkillFilter);
   }, []);
-
-  // Filter projects by search term first so category badges show live matching counts
-  const normalizedSearch = searchTerm.trim().toLowerCase();
-  const searchMatchedProjects = projects.filter(p => {
-    return (
-      !normalizedSearch ||
-      p.title.toLowerCase().includes(normalizedSearch) ||
-      p.description.toLowerCase().includes(normalizedSearch) ||
-      p.tags.some(tag => tag.toLowerCase().includes(normalizedSearch))
-    );
-  });
-
-  const categoryCounts = categories.reduce((acc, cat) => {
-    acc[cat] =
-      cat === "All"
-        ? searchMatchedProjects.length
-        : searchMatchedProjects.filter((p) => p.category === cat).length;
-    return acc;
-  }, {});
-
-  const filteredProjects = searchMatchedProjects.filter(
-    (p) => selectedCategory === "All" || p.category === selectedCategory
-  );
 
   return (
     <div className="projects-section">
@@ -357,14 +384,51 @@ const Project = () => {
           aria-label={selectedProject.title}
         >
           <div className="project-modal" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="project-modal-close"
-              onClick={closeProjectModal}
-              aria-label="Close project details"
-            >
-              <FaTimes />
-            </button>
+            <div className="project-modal-topbar">
+              <div className="project-modal-nav-group">
+                <button
+                  type="button"
+                  className="project-modal-nav-btn"
+                  onClick={() => navigateProjectModal(-1)}
+                  aria-label="Previous project"
+                  title="Previous project (←)"
+                >
+                  <FaChevronLeft />
+                </button>
+                <button
+                  type="button"
+                  className="project-modal-nav-btn"
+                  onClick={() => navigateProjectModal(1)}
+                  aria-label="Next project"
+                  title="Next project (→)"
+                >
+                  <FaChevronRight />
+                </button>
+              </div>
+              <div className="project-modal-topbar-actions">
+                <button
+                  type="button"
+                  className="project-modal-share-pill"
+                  onClick={() => {
+                    const url = `${window.location.origin}/?project=${getProjectSlug(selectedProject)}`;
+                    navigator.clipboard?.writeText(url);
+                    setCopiedProjectLink(true);
+                    setTimeout(() => setCopiedProjectLink(false), 1800);
+                  }}
+                >
+                  {copiedProjectLink ? <FaCheck /> : <FaLink />}
+                  <span>{copiedProjectLink ? "Copied URL" : `?project=${getProjectSlug(selectedProject)}`}</span>
+                </button>
+                <button
+                  type="button"
+                  className="project-modal-close"
+                  onClick={closeProjectModal}
+                  aria-label="Close project details"
+                >
+                  <FaTimes />
+                </button>
+              </div>
+            </div>
             <div className="project-modal-image-wrap">
               <img
                 src={selectedProject.image}
@@ -386,19 +450,91 @@ const Project = () => {
               {selectedProject.caseStudy?.role && (
                 <p className="project-modal-role">{selectedProject.caseStudy.role}</p>
               )}
+
+              {/* Play Store Stats Bar (or Live GitHub Repo Metrics) */}
+              {(selectedProject.playStoreStats || (selectedProject.githubRepo && repoMetrics[selectedProject.githubRepo])) && (
+                <div className="project-stats-strip" aria-label="Project Metrics">
+                  {selectedProject.playStoreStats && (
+                    <>
+                      <div className="project-stat-box project-stat-box--play">
+                        <span className="project-stat-val">
+                          <FaStar /> {selectedProject.playStoreStats.rating}
+                        </span>
+                        <span className="project-stat-lbl">{selectedProject.playStoreStats.reviews}</span>
+                      </div>
+                      <div className="project-stat-box">
+                        <span className="project-stat-val">
+                          <FaUsers /> {selectedProject.playStoreStats.downloads}
+                        </span>
+                        <span className="project-stat-lbl">Play Downloads</span>
+                      </div>
+                      <div className="project-stat-box">
+                        <span className="project-stat-val">
+                          <FaGooglePlay /> Live
+                        </span>
+                        <span className="project-stat-lbl">{selectedProject.playStoreStats.release}</span>
+                      </div>
+                    </>
+                  )}
+                  {selectedProject.githubRepo && repoMetrics[selectedProject.githubRepo] && (
+                    <div className="project-stat-box">
+                      <span className="project-stat-val">
+                        <FaStar /> {repoMetrics[selectedProject.githubRepo].stars}
+                      </span>
+                      <span className="project-stat-lbl">GitHub Stars</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <p className="project-modal-desc">{selectedProject.description}</p>
+
+              {/* Architecture Layers */}
+              {selectedProject.caseStudy?.architectureLayers?.length > 0 && (
+                <div className="case-study-arch-box">
+                  <span className="case-study-label">
+                    <FaLayerGroup /> Architecture Stack
+                  </span>
+                  <div className="case-study-arch-grid">
+                    {selectedProject.caseStudy.architectureLayers.map((layer) => (
+                      <div key={layer.label} className="case-study-arch-node">
+                        <span className="case-study-arch-lbl">{layer.label}</span>
+                        <span className="case-study-arch-val">{layer.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Problem / Solution Bullets + Outcome */}
               {selectedProject.caseStudy && (
                 <div className="project-case-study-grid">
                   <div className="case-study-block">
                     <span className="case-study-label">Problem</span>
-                    <p>{selectedProject.caseStudy.problem}</p>
+                    {selectedProject.caseStudy.problems?.length ? (
+                      <ul className="case-study-bullets">
+                        {selectedProject.caseStudy.problems.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{selectedProject.caseStudy.problem}</p>
+                    )}
                   </div>
                   <div className="case-study-block">
-                    <span className="case-study-label">Architecture</span>
-                    <p>{selectedProject.caseStudy.architecture}</p>
+                    <span className="case-study-label">Solution</span>
+                    {selectedProject.caseStudy.solutions?.length ? (
+                      <ul className="case-study-bullets">
+                        {selectedProject.caseStudy.solutions.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{selectedProject.caseStudy.architecture}</p>
+                    )}
                   </div>
                   <div className="case-study-block case-study-block--wide">
-                    <span className="case-study-label">Outcome</span>
+                    <span className="case-study-label">Outcome &amp; Impact</span>
                     <p>{selectedProject.caseStudy.outcome}</p>
                   </div>
                 </div>
@@ -459,13 +595,14 @@ const Project = () => {
                   type="button"
                   className="project-modal-btn project-modal-btn--secondary"
                   onClick={() => {
-                    navigator.clipboard?.writeText(window.location.href);
+                    const url = `${window.location.origin}/?project=${getProjectSlug(selectedProject)}`;
+                    navigator.clipboard?.writeText(url);
                     setCopiedProjectLink(true);
                     setTimeout(() => setCopiedProjectLink(false), 1800);
                   }}
                 >
                   {copiedProjectLink ? <FaCheck /> : <FaLink />}
-                  {copiedProjectLink ? "Copied Link" : "Share"}
+                  {copiedProjectLink ? "Copied Link" : "Copy Share Link"}
                 </button>
               </div>
             </div>
