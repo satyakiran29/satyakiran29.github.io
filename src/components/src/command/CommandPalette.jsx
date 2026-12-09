@@ -19,7 +19,8 @@ import {
   FaTimes,
   FaSun,
   FaMoon,
-  FaGamepad
+  FaGamepad,
+  FaCube
 } from "react-icons/fa";
 import { projects } from "../../../data/projectsData";
 import { useTheme } from "../../../context/ThemeContext";
@@ -116,6 +117,14 @@ const CommandPalette = () => {
         hint: "#designs",
         icon: <FaPalette />,
         action: () => scrollToSection("designs"),
+      },
+      {
+        id: "nav-3d-arts",
+        group: "Navigation",
+        label: "3D Arts & Blender Renders",
+        hint: "#three-d",
+        icon: <FaCube />,
+        action: () => scrollToSection("three-d"),
       },
       {
         id: "nav-contact",

@@ -44,7 +44,7 @@ function NavBar() {
     }
 
     const handleScroll = () => {
-      const sections = ["home", "projects", "designs", "about", "contact"];
+      const sections = ["home", "projects", "designs", "three-d", "about", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {

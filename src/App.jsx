@@ -4,6 +4,7 @@ import Home from "./components/pages/home/Home";
 import About from "./components/pages/about/About";
 import Project from "./components/pages/project/Project";
 import Designs from "./components/pages/designs/Designs";
+import ThreeDArts from "./components/pages/threeD/ThreeDArts";
 import Contact from "./components/pages/contact/Contact";
 import Footer from "./components/src/footer/Footer";
 import Nav from "./components/src/nav/nav";
@@ -68,6 +69,7 @@ function AppContent() {
                 <section id="about"><About /></section>
                 <section id="projects"><Project /></section>
                 <section id="designs"><Designs /></section>
+                <section id="three-d"><ThreeDArts /></section>
                 <section id="contact"><Contact /></section>
               </div>
             }
