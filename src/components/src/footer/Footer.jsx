@@ -1,3 +1,4 @@
+/* global __BUILD_TIME_DISPLAY__, __BUILD_TIME_ISO__ */
 import React, { useEffect, useState } from 'react';
 import {
   FaTelegram,
@@ -19,7 +20,10 @@ import {
 } from './Footer.elements';
 
 function Footer() {
-  const CURRENT_RELEASE_DATE = 'Dec 10, 2026, 12:18 AM';
+  const CURRENT_RELEASE_DATE =
+    typeof __BUILD_TIME_DISPLAY__ !== 'undefined'
+      ? __BUILD_TIME_DISPLAY__
+      : 'Dec 10, 2026, 12:18 AM';
   const [lastUpdated, setLastUpdated] = useState(CURRENT_RELEASE_DATE);
   const [currentTime, setCurrentTime] = useState('');
   const currentYear = new Date().getFullYear();
@@ -48,8 +52,12 @@ function Footer() {
           const commitDateStr = data.commit?.committer?.date || data.commit?.author?.date;
           if (commitDateStr) {
             const commitDate = new Date(commitDateStr);
-            const minimumDate = new Date('2026-12-10T00:18:00+05:30');
-            // Only update if remote GitHub commit is newer than the current update
+            const minimumDate = new Date(
+              typeof __BUILD_TIME_ISO__ !== 'undefined'
+                ? __BUILD_TIME_ISO__
+                : '2026-12-10T00:18:00+05:30'
+            );
+            // Only update if remote GitHub commit is newer than the current build
             if (commitDate > minimumDate) {
               const formatted = commitDate.toLocaleString('en-US', {
                 month: 'short',
@@ -57,7 +65,8 @@ function Footer() {
                 year: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit',
-                hour12: true
+                hour12: true,
+                timeZone: 'Asia/Kolkata'
               });
               setLastUpdated(formatted);
               return;
@@ -65,7 +74,7 @@ function Footer() {
           }
         }
       } catch (err) {
-        console.warn('Using default date for last updated:', err);
+        console.warn('Using build timestamp for last updated:', err);
       }
 
       setLastUpdated(CURRENT_RELEASE_DATE);
@@ -74,7 +83,7 @@ function Footer() {
     fetchLastCommit();
 
     return () => clearInterval(timer);
-  }, []);
+  }, [CURRENT_RELEASE_DATE]);
 
   return (
     <FooterContainer>
