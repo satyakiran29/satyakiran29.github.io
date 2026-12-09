@@ -19,7 +19,8 @@ import {
   FaGithub,
   FaBriefcase,
   FaSun,
-  FaMoon
+  FaMoon,
+  FaCube
 } from "react-icons/fa";
 
 function NavBar() {
@@ -44,7 +45,7 @@ function NavBar() {
     }
 
     const handleScroll = () => {
-      const sections = ["home", "projects", "designs", "three-d", "about", "contact"];
+      const sections = ["home", "about", "projects", "designs", "three-d", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -116,6 +117,15 @@ function NavBar() {
             </li>
             <li className="nav-item">
               <a
+                href="/#about"
+                className={`nav-links ${activeSection === "about" && location.pathname === "/" ? "active" : ""}`}
+                onClick={(e) => smoothScroll(e, "about")}
+              >
+                About
+              </a>
+            </li>
+            <li className="nav-item">
+              <a
                 href="/#projects"
                 className={`nav-links ${activeSection === "projects" && location.pathname === "/" ? "active" : ""}`}
                 onClick={(e) => smoothScroll(e, "projects")}
@@ -134,11 +144,11 @@ function NavBar() {
             </li>
             <li className="nav-item">
               <a
-                href="/#about"
-                className={`nav-links ${activeSection === "about" && location.pathname === "/" ? "active" : ""}`}
-                onClick={(e) => smoothScroll(e, "about")}
+                href="/#three-d"
+                className={`nav-links ${activeSection === "three-d" && location.pathname === "/" ? "active" : ""}`}
+                onClick={(e) => smoothScroll(e, "three-d")}
               >
-                About
+                3D Arts
               </a>
             </li>
             <li className="nav-item">
@@ -262,6 +272,17 @@ function NavBar() {
             </div>
 
             <div
+              className={`mobile-nav-card ${activeSection === "about" && location.pathname === "/" ? "active-glow" : ""}`}
+              onClick={(e) => smoothScroll(e, "about")}
+            >
+              <div className="mobile-nav-left">
+                <FaGraduationCap className="nav-item-icon icon-about" />
+                <span className="nav-item-label">Roadmap & Experience</span>
+              </div>
+              <FaChevronRight className="nav-item-chevron" />
+            </div>
+
+            <div
               className={`mobile-nav-card ${activeSection === "projects" && location.pathname === "/" ? "active-glow" : ""}`}
               onClick={(e) => smoothScroll(e, "projects")}
             >
@@ -284,12 +305,12 @@ function NavBar() {
             </div>
 
             <div
-              className={`mobile-nav-card ${activeSection === "about" && location.pathname === "/" ? "active-glow" : ""}`}
-              onClick={(e) => smoothScroll(e, "about")}
+              className={`mobile-nav-card ${activeSection === "three-d" && location.pathname === "/" ? "active-glow" : ""}`}
+              onClick={(e) => smoothScroll(e, "three-d")}
             >
               <div className="mobile-nav-left">
-                <FaGraduationCap className="nav-item-icon icon-about" />
-                <span className="nav-item-label">Roadmap & Experience</span>
+                <FaCube className="nav-item-icon icon-3d" />
+                <span className="nav-item-label">3D Arts &amp; Renders</span>
               </div>
               <FaChevronRight className="nav-item-chevron" />
             </div>
@@ -306,18 +327,6 @@ function NavBar() {
             </div>
 
             <NavLink
-              to="/bio"
-              className={`mobile-nav-card bio-card ${location.pathname === "/bio" || location.pathname === "/Bio" ? "active-bio" : ""}`}
-              onClick={closeMenu}
-            >
-              <div className="mobile-nav-left">
-                <FaUserNinja className="nav-item-icon icon-bio" />
-                <span className="nav-item-label text-bio">Developer Bio</span>
-              </div>
-              <FaChevronRight className="nav-item-chevron chevron-bio" />
-            </NavLink>
-
-            <NavLink
               to="/freelance"
               className={`mobile-nav-card freelance-card ${location.pathname.toLowerCase() === "/freelance" ? "active-freelance" : ""}`}
               onClick={closeMenu}
@@ -327,6 +336,18 @@ function NavBar() {
                 <span className="nav-item-label text-freelance">Freelance & Services</span>
               </div>
               <FaChevronRight className="nav-item-chevron chevron-freelance" />
+            </NavLink>
+
+            <NavLink
+              to="/bio"
+              className={`mobile-nav-card bio-card ${location.pathname === "/bio" || location.pathname === "/Bio" ? "active-bio" : ""}`}
+              onClick={closeMenu}
+            >
+              <div className="mobile-nav-left">
+                <FaUserNinja className="nav-item-icon icon-bio" />
+                <span className="nav-item-label text-bio">Developer Bio</span>
+              </div>
+              <FaChevronRight className="nav-item-chevron chevron-bio" />
             </NavLink>
           </div>
 

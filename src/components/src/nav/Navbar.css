@@ -88,7 +88,8 @@
 .nav-links {
   color: var(--text-secondary);
   text-decoration: none;
-  padding: 6px 14px;
+  padding: 6px 12px;
+  white-space: nowrap;
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
