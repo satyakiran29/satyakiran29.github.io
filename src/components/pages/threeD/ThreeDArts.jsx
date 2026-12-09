@@ -161,7 +161,7 @@ const ThreeDArts = () => {
             ))}
           </div>
 
-          <div className="td-grid">
+          <div className={`td-grid${visibleArts.length === 1 ? " td-grid--single" : ""}`}>
             {visibleArts.map((item) => (
               <article
                 key={item.id}
@@ -338,7 +338,7 @@ const ThreeDArts = () => {
               </div>
             </div>
 
-            <div className="td-modal-stage">
+            <div className={`td-modal-stage${visibleArts.length > 1 ? " td-modal-stage--with-nav" : ""}`}>
               {visibleArts.length > 1 && (
                 <button
                   type="button"

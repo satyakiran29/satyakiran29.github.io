@@ -23,6 +23,7 @@ export const BLENDER_PROFILE = {
  */
 export const blenderFileMeta = {
   "desk_setup.png0001-0766.mp4": {
+    id: "desk-setup",
     title: "My Desk Setup — 3D Render",
     type: "video",
     engine: "Blender • 766 Frames",
