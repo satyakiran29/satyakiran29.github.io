@@ -97,7 +97,7 @@ satyakiran29.github.io/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [Node.js](https://nodejs.org/) (v26 or higher recommended)
 - [npm](https://www.npmjs.com/) or any compatible package manager (pnpm, yarn)
 
 ### Installation
