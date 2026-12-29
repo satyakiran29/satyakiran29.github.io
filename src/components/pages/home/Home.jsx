@@ -126,7 +126,7 @@ const Home = () => {
       <Helmet>
         <title>Satya Kiran | Full-Stack Web Developer & Android Dev</title>
         <meta name="description" content="Official portfolio of Satya Kiran, a passionate Full-Stack Web Developer, Android Developer, and Linux enthusiast. Explore projects, certifications, and technical experience." />
-        <meta name="keywords" content="Satya Kiran, Satyakiran, Satya Kiran portfolio, web developer, Android developer, full stack engineer, react developer, SkDev, Anify, Aniset" />
+        <meta name="keywords" content="Satya Kiran, Satyakiran, Satya Kiran portfolio, web developer, Android developer, full stack engineer, react developer, SkDev, Pockio, Anify, Aniset" />
         <link rel="canonical" href="https://satyakiran.vercel.app/" />
 
         {/* Open Graph / Facebook */}

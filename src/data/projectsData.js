@@ -7,6 +7,8 @@ import anisetAppImg from "./imgs/Project/aniset_app.webp";
 import guardianaiimg from "./imgs/Project/guardianai.webp";
 import skdevWebImg from "./imgs/Project/skdev_web.svg";
 import anifyWebImg from "./imgs/Project/anify_web.svg";
+import pockioAppImg from "./imgs/Project/pockio_app.webp";
+import pockioWebImg from "./imgs/Project/pockio_web.svg";
 import gmritEventsImg from "./imgs/Project/gmrit_events.svg";
 import mernshopImg from "./imgs/Project/mernshop.svg";
 import foodscapeImg from "./imgs/Project/foodscape.svg";
@@ -94,6 +96,45 @@ export const projects = [
       },
       image: anisetAppImg,
       projectLink: "https://play.google.com/store/apps/details?id=com.skdev.aniset",
+      category: "Mobile",
+    },
+    {
+      slug: "pockio",
+      title: "Pockio - Offline Expense Tracker",
+      description:
+        "Fast, 100% offline expense, budget, and subscription tracker for Android — releasing soon on Google Play Store. Log entries in under 5 seconds with zero login, zero ads, zero INTERNET permission, on-device receipt OCR, 9 home-screen widgets, 18 languages, and AES-256-GCM encrypted backups.",
+      tags: ["Android App", "Room SQLite", "ML Kit OCR", "Offline-First", "AES-256-GCM", "Releasing Soon on Play Store"],
+      badge: "Releasing Soon • Play Store",
+      playStore: false,
+      actionLabel: "Visit Website",
+      highlights: [
+        "Releasing soon on Google Play Store (com.skdev.pockio)",
+        "Under-5s Quick Add with bundled offline ML Kit receipt & UPI OCR",
+        "Zero INTERNET permission, zero ads, zero login — all data local in Room SQLite",
+        "Safe-to-Spend daily limit, subscription/trial alerts, budgets, goals & debt tracking",
+        "9 home-screen widgets, 18 languages (with RTL), Biometric lock & encrypted JSON backups"
+      ],
+      caseStudy: {
+        role: "Creator & Android Developer",
+        architectureLayers: [
+          { label: "Storage", value: "Local Room SQLite + App-Private Storage" },
+          { label: "On-Device OCR", value: "Bundled Offline ML Kit Text Recognition" },
+          { label: "Security & Export", value: "AES-256-GCM Backups, BiometricPrompt, CSV & PDF" },
+          { label: "Distribution", value: "Google Play Store — Releasing Soon (com.skdev.pockio)" },
+        ],
+        problems: [
+          "Most expense trackers require cloud accounts, display ads, or read SMS/emails, raising serious privacy concerns for personal finances.",
+          "Logging daily UPI and cash spends often takes too many taps, causing users to stop tracking consistently.",
+        ],
+        solutions: [
+          "Stripped the Android INTERNET permission via manifest merge rules and stored everything locally in Room SQLite with optional AES-256-GCM encrypted JSON backups.",
+          "Built a keypad-first Quick Add flow with preselected account/category, offline ML Kit receipt/UPI scanning, 9 customizable home-screen widgets, and 18 localized languages (including RTL).",
+        ],
+        architecture: "100% offline Android 8.0+ application backed by Room SQLite, bundled ML Kit OCR, Android BiometricPrompt with FLAG_SECURE, Storage Access Framework backups (PBKDF2-HMAC-SHA256 + AES-256-GCM + SHA-256 checksums), RFC-4180 CSV/PDF export, and optional Play Billing tips.",
+        outcome: "Releasing soon on Google Play Store (com.skdev.pockio, v1.0.1) for Android 8.0+ with every feature unlocked, zero ads or tracking. Companion site live at pockio.psatyakiran.in."
+      },
+      image: pockioAppImg,
+      projectLink: "https://pockio.psatyakiran.in/",
       category: "Mobile",
     },
     {
@@ -194,6 +235,40 @@ export const projects = [
       image: anifyWebImg,
       projectLink: "https://anify.psatyakiran.in/",
       githubLink: "https://github.com/satyakiran29/Anify_web",
+      category: "Web",
+    },
+    {
+      slug: "pockio-web",
+      title: "Pockio Website",
+      description:
+        "Official showcase website for Pockio featuring an interactive app walkthrough, Dark/Light Glass dashboard toggle, 20-second trailer with chapters, live 18-language & numeral formatting preview, privacy policy, and changelog.",
+      tags: ["React 19", "Vite", "Web", "UI/UX"],
+      actionLabel: "Visit Website",
+      githubRepo: "satyakiran29/Pockio-Web",
+      highlights: [
+        "Interactive Dark Glass & Light Glass dashboard preview",
+        "8-screen walkthrough, chaptered trailer, privacy policy & changelog",
+        "Live 18-language preview with Indian/Western grouping & RTL mirroring"
+      ],
+      caseStudy: {
+        role: "Frontend & UI/UX Developer",
+        architectureLayers: [
+          { label: "Frontend", value: "React 19 + Lucide React" },
+          { label: "Bundler", value: "Vite 6" },
+          { label: "Hosting", value: "pockio.psatyakiran.in" },
+        ],
+        problems: [
+          "Needed a fast, transparent product site to explain Pockio's offline-first architecture, widgets, privacy guarantees, and multi-language formatting before users install.",
+        ],
+        solutions: [
+          "Built a React 19 + Vite showcase with interactive Dark/Light Glass previews, a chaptered trailer, live numeral/language demos across 18 locales, and dedicated Privacy and Changelog pages.",
+        ],
+        architecture: "React 19 + Vite 6 static web app with interactive walkthrough data, Lucide icons, and dedicated privacy.html and changelog.html views.",
+        outcome: "Deployed live at pockio.psatyakiran.in as the official website for the Pockio Android app."
+      },
+      image: pockioWebImg,
+      projectLink: "https://pockio.psatyakiran.in/",
+      githubLink: "https://github.com/satyakiran29/Pockio-Web",
       category: "Web",
     },
     {
